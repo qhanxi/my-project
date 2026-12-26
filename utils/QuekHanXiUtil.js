@@ -22,8 +22,8 @@ async function removeIngredient(req, res) {
         }
         //read the file
         let recipes = [];
-        try {
-            const data = await fs.readFile(RECIPES_FILE, 'utf8');
+        try {//returns mockData text, JSON.parse turns 
+            const data = await fs.readFile(RECIPES_FILE, 'utf8');//when testing, fs in util is the fake from jest.mock
             // parse to js object because file is text
             recipes = JSON.parse(data);
         } catch (err) {
