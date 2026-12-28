@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import fs from 'fs/promises'
 import path from 'path'
-
+import './playwright-coverage.js'
 const BASE_URL = 'http://localhost:5050';
 
 const RECIPES_FILE = path.resolve('utils/recipes.json')
