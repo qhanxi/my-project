@@ -128,4 +128,12 @@ describe('CapyCook Recipe Management API', () => {
         expect(res.body.message).toEqual('No recipes found');
 
     })
+
+    it('DELETE /remove-ingredient/:recipeId should return 404 when the recipe has no ingredients list', async () => {
+        await fs.writeFile(RECIPES_FILE, JSON.stringify([{ id: '1', name: 'Plain Toast' }]), 'utf-8')
+        const res = await request(app).delete('/remove-ingredient/1').send({ name: 'egg' })
+        // 404 because || [] gives an empty list so egg not found
+        expect(res.status).toBe(404);
+        expect(res.body.message).toEqual('Ingredient not found in this recipe')
+    })
 })
